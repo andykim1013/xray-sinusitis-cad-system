@@ -1,0 +1,8 @@
+# Package names reconstructed from imports.
+# Exact original versions are unknown.
+Flask
+Pillow
+numpy
+tensorflow
+opencv-python
+matplotlib

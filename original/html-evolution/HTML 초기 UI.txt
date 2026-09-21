@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>부비동염 판별기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --bg:#0f1115;
+      --surface:#171a21;
+      --surface-2:#1e2230;
+      --border:#273043;
+      --text:#e8eef8;
+      --muted:#a7b3c6;
+      --primary:#67d3e0;
+      --accent:#7ee787;
+      --warn:#ff9933;
+      --focus:#8ab4f8;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:14px;
+      --gap:16px;
+      --gap-lg:24px;
+      --gap-xl:32px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple SD Gothic Neo","Noto Sans KR", sans-serif;
+      margin:0; background:var(--bg); color:var(--text);
+      display:flex; flex-direction:column; align-items:center;
+    }
+
+    .container{
+      width: min(1100px, 92vw);
+      padding: clamp(16px, 2vw, 28px);
+    }
+
+    header{
+      display:flex; align-items:center; gap:12px; margin: 8px 0 18px;
+    }
+    header img{width:44px; height:44px; border-radius:10px}
+    header h1{
+      font-size:clamp(22px, 3vw, 30px); margin:0; letter-spacing:.2px; color:var(--primary);
+      font-weight:700;
+    }
+    header .sub{
+      color:var(--muted); font-size:13px; margin-top:2px
+    }
+
+    .grid{
+      display:grid; gap: var(--gap-lg);
+      grid-template-columns: 1.15fr 1fr;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background:linear-gradient(180deg, var(--surface), var(--surface-2));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding: clamp(16px, 2.2vw, 24px);
+    }
+    .card h2{
+      margin:0 0 12px; font-size:18px; color:#cfe8ff; letter-spacing:.2px
+    }
+    .card p.hint{ color:var(--muted); margin:6px 0 0; font-size:13px }
+
+    /* 업로드 */
+    .upload{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .dropzone{
+      border:1.5px dashed #3a495f;
+      border-radius:var(--radius);
+      padding:22px; text-align:center; transition:.2s;
+      background: rgba(255,255,255,0.02);
+      cursor:pointer;
+    }
+    .dropzone:hover, .dropzone.dragover{
+      border-color: var(--focus);
+      background: rgba(138,180,248,.08);
+    }
+    .dropzone .title{ font-weight:600; margin-bottom:4px }
+    .dropzone .small{ color:var(--muted); font-size:12px }
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:#1b2331; color:var(--text);
+      padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+      transition:.2s; font-size:14px;
+    }
+    .btn--primary{
+      background: linear-gradient(90deg, #3cc7ff, #67d3e0);
+      color:#0a0f14; border:none;
+    }
+    .btn:focus{ outline:2px solid var(--focus); outline-offset:2px }
+    .btn:hover{ transform: translateY(-1px) }
+    .btn:disabled{ opacity:.6; cursor:not-allowed; transform:none }
+
+    /* 결과 섹션 */
+    .result-badge{
+      margin-top:8px;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:12px; background:#10212a; border:1px solid #244a57;
+      font-weight:700;
+    }
+    .result-badge .label{ color:#9ad7e5; font-weight:600 }
+    .result-badge .pred{ color:#80dfff }
+    .result-badge .conf{ color:var(--warn) }
+
+    .media{
+      display:grid; gap: var(--gap);
+      grid-template-columns: 1fr;
+    }
+    .media img{
+      width:100%; height:auto; border-radius:12px; border:1px solid var(--border);
+      max-height:380px; object-fit:contain; background:#0c0f14;
+    }
+    .media h3{
+      margin: 8px 0 8px; font-size:16px; color:#cfe8ff
+    }
+
+    /* 차트 카드 */
+    .chart-wrap{ padding: 8px; }
+    canvas{ max-height: 360px; }
+
+    /* 미세 애니메이션 */
+    @keyframes fadeInUp {
+      from { opacity:0; transform: translateY(6px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+    .card, .result-badge, canvas, img{ animation: fadeInUp .35s ease both; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="/static/logo.png" alt="Logo" />
+      <div>
+        <h1>부비동염 판별기</h1>
+        <div class="sub">X-ray 이미지를 업로드하면 클래스별 확률과 Grad-CAM을 제공합니다.</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 좌: 업로드 + 결과/미리보기 -->
+      <section class="card">
+        <h2>1) 이미지 업로드</h2>
+        <form class="upload" action="/predict" method="post" enctype="multipart/form-data">
+          <!-- 드롭존 -->
+          <label class="dropzone" id="dropzone">
+            <div class="title">이미지를 드래그&드롭 또는 클릭하여 선택</div>
+            <div class="small">지원: JPG/PNG 등 · 최대 1장</div>
+            <input id="fileInput" type="file" name="image" accept="image/*" required style="display:none" />
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn" id="chooseBtn" aria-controls="fileInput">파일 선택</button>
+            <button type="submit" class="btn btn--primary" id="submitBtn" disabled>예측하기</button>
+            <span class="p hint" id="fileName" style="color:var(--muted)"></span>
+          </div>
+
+          <!-- 미리보기 (클라이언트 측) -->
+          <div class="media" id="previewWrap" style="display:none">
+            <div>
+              <h3>미리보기</h3>
+              <img id="previewImg" alt="업로드 미리보기" />
+            </div>
+          </div>
+        </form>
+
+        {% if prediction %}
+          <div class="result-badge" role="status" aria-live="polite">
+            <span class="label">예측 결과:</span>
+            <span class="pred">{{ prediction }}</span>
+            <span class="label">신뢰도:</span>
+            <span class="conf">{{ confidence | round(2) }}%</span>
+          </div>
+        {% endif %}
+
+        {% if image_data %}
+          <div class="media" style="margin-top:14px">
+            <div>
+              <h3>입력 이미지</h3>
+              <img src="data:image/png;base64,{{ image_data }}" alt="업로드된 X-ray 이미지" />
+            </div>
+          </div>
+        {% endif %}
+      </section>
+
+      <!-- 우: 차트 + Grad-CAM -->
+      <section class="card">
+        <h2>2) 예측 분포 & 시각화</h2>
+
+        <div class="card chart-wrap">
+          <canvas id="barChart" aria-label="클래스별 예측 확률 막대 차트" role="img"></canvas>
+        </div>
+
+        {% if guided_gradcam_img %}
+          <div class="media" style="margin-top:10px">
+            <div>
+              <h3>Guided Grad-CAM</h3>
+              <img src="data:image/png;base64,{{ guided_gradcam_img }}" alt="Guided Grad-CAM 시각화" />
+              <p class="hint">※ 모델이 주목한 영역(열영역)이 과도하게 넓거나 배경에 치우치면 입력 품질(해상도/노이즈/정렬)을 점검하세요.</p>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // 드래그&드롭 + 미리보기 + 제출 활성화
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const chooseBtn = document.getElementById('chooseBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const fileName = document.getElementById('fileName');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+
+    function enableSubmitIfFile(){
+      submitBtn.disabled = !fileInput.files || fileInput.files.length === 0;
+    }
+
+    chooseBtn.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if(e.dataTransfer.files && e.dataTransfer.files[0]){
+        fileInput.files = e.dataTransfer.files;
+        handlePreview(fileInput.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', e => {
+      if(e.target.files && e.target.files[0]){
+        handlePreview(e.target.files[0]);
+      }
+    });
+
+    function handlePreview(file){
+      fileName.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImg.src = reader.result;
+        previewWrap.style.display = 'grid';
+        enableSubmitIfFile();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 차트: 서버에서 probs가 0~1 범위라고 가정 → % 변환 표시
+    (function initChart(){
+      const el = document.getElementById('barChart');
+      if(!el) return;
+
+      const labels = {{ class_names|tojson if class_names is defined else '[]' }};
+      const raw = {{ probs|tojson if probs is defined else '[]' }};
+
+      if(!labels.length || !raw.length){
+        // 데이터 없을 때 간단한 가이드
+        const ctx = el.getContext('2d');
+        ctx.fillStyle = '#a7b3c6';
+        ctx.font = '14px system-ui';
+        ctx.fillText('예측 후 결과가 여기에 표시됩니다.', 14, 28);
+        return;
+      }
+
+      const dataPct = raw.map(v => Math.max(0, Math.min(100, v * 100)));
+
+      new Chart(el.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: '예측 확률 (%)',
+            data: dataPct,
+            borderWidth: 0,
+            backgroundColor: (ctx) => {
+              const {chart, dataIndex} = ctx;
+              const {ctx: c} = chart;
+              const gradient = c.createLinearGradient(0, 0, 0, 300);
+              gradient.addColorStop(0, '#40c4ff');
+              gradient.addColorStop(1, '#0ea5e9');
+              return gradient;
+            },
+            borderRadius: 8,
+            barThickness: 'flex',
+            maxBarThickness: 42,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 8 },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                callback: (v)=> v + '%'
+              },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#cfe8ff' }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx)=> ` ${ctx.raw.toFixed(2)}%`
+              }
+            }
+          },
+          animation: { duration: 450 }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

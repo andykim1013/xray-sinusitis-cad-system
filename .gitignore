@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Testing / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Model weights / checkpoints
+*.h5
+*.keras
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Local datasets
+data/
+dataset/
+datasets/
+
+# Runtime logs/temp
+*.log
+tmp/
+temp/
+
+# Raw medical / report source / demo video explicitly kept out of this repository
+debug_ocr_input.png
+*.hwp
+*.hwpx
+*.vrew
+*.mp4
+
+# Restricted medical-data artifacts
+*.dcm
+*.dicom

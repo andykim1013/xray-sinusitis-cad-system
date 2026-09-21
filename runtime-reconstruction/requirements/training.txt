@@ -1,0 +1,7 @@
+# Package names reconstructed from imports.
+# Exact original versions are unknown.
+tensorflow
+numpy
+pandas
+matplotlib
+scikit-learn

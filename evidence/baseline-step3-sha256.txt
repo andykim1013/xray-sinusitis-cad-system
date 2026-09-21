@@ -1,0 +1,41 @@
+19b274f0a2baeae1882b32a74907f00890dfe519f35cb5dfb17767edc0c186fb        3555  docs\evidence-matrix.md
+6f5e59749560faadbe7575f0a08f300639ad82dafe5758ef5fc6872297c5a6f2        3744  docs\missing-components.md
+caa5813fc743e886f259f25d2b3e789610f5b7d2f2109104225bfc902a4924b5        9550  docs\provenance.md
+6759dbbf0efbdd13f36ee6d8cedce2b27c41a17d71fb2da9e3e436c250d7a9a4        3767  docs\reconstruction-plan.md
+37f462d7e428b9c1294b28060cbead5c335cf6ef4397d6fb5d23956d31c4e186        4789  docs\source-inventory.md
+fec0a9a605aa82fba0d35da3263ef945f2ba6abf06530fe40215bf8fec2be141        3509  docs\version-history.md
+8f0704c65bcee15f00c784b7a7f97f030745742052e0459f03fc0fb958fe8ba5        4051  evidence\report-code-manifest.md
+13d35582728584dec0b1d35d6845356c4cf247bd149e497709367069588bde49        5287  evidence\report-code-sections.md
+fd96f790e681afa8a06987f048e4756d19b2e55aae7328c91c55541a161cfbd9      216666  original\diagrams\시스템 구성도.drawio
+33e65baa3457ab8511c0612045ac051d3608dc5509d83c98bb84154ceab450a5       83370  original\diagrams\시스템흐름도.drawio.pdf
+f7b1b4be776947256af74e26b653df049b4ae574e2a08515ed7e820a8218926a       15510  original\html-evolution\2차 UI.txt
+215a7a70896aa943980cc40f6c0c851301c0356f87695787054f98563dd4d130       18630  original\html-evolution\HTML 중간 최종 UI.txt
+3eb7c736dbc2e9535acbf31abf04c22d96b2e8d5327a8145643646cf6528b477       11489  original\html-evolution\HTML 초기 UI.txt
+13795dbb55510160b0256997abbb7c4ccc83c4587cd4e02b8ed004f63ba08795       28455  original\html-evolution\UI 수정 및 개선 코드.txt
+ef95dee1c6e10c29a43a3e41ce9733112974906dfafd2a6c7e0948bb45f419c3       60650  original\notebooks\6클래스_기반_개선_모델코드V2.0.0.ipynb
+bc10e61a91e5f5704c5b8e07cac8243b90aff3a392b529aace3767864df531cc       63647  original\notebooks\6클래스_기반_개선_모델코드V2.0.0__from_반출해야할코드.ipynb
+e0005b6d24a3d3997956c8beb60b7037a9c17e735a2607994cc8a1f84ca7269b       51644  original\notebooks\6클래스_기반_개선_모델코드_ipynb의_사본.ipynb
+4279df64f89b81f996d5f8d4ca4b5cac611d9b8bf35cb240b122063458bd6ea3       45436  original\notebooks\6클래스_기반_모델.ipynb
+5140b863e525051fc318b94d3a73ef615a4e86efde02ee10e73ccb72ef7b5fca       87837  original\notebooks\6클래스코드제작.ipynb
+e4663a3a6dd439bd8418f9281771ba9fb424a3d7e6a6d2803b2841b2d9fac959       87012  original\notebooks\8개파일코드자료.ipynb
+65ba145abecf13f6e82ee7e38e263ca11bbc328dd4d97691c25da54623aebf78       87175  original\notebooks\Untitled3 (1) (1).ipynb
+ac557e0f426f92a9fbaa071d1b3f1079c203dacead80c95ef539516f27fa3333        5045  original\source-snapshot\README.md
+706f495b010275d345fd593ea6f4670a49072f22754215a2130852e2122860a7        1838  original\source-snapshot\app.py
+b724b90dde4682f448f37becfaa4d160edb3cec85d7b13ed7fe2091cf60914c8      181607  original\source-snapshot\debug_ocr_input.png
+332e6ca1f1751f1f6c230a72698c6c9884757afd98ffc98a6d2468b22e9b1d4d     1396064  original\source-snapshot\model\LSG_model.h5
+0a26f2cf76b5dc2babe472e0d1d27d7dc171bbffcc10d01f7bf3d62f3d9cdbc5      120875  original\source-snapshot\static\logo.png
+7bacfe7f461f37190365f89c6ced523a551c052e052c657ab511bf4cefdbc9a0        4669  original\source-snapshot\templates\index.html
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855           0  original\source-snapshot\utils\__init__.py
+bc7fa8d5d5f3678592dc0b5c5efab79ea7f36c82d425c35c37c3c376e62edc17        2158  original\source-snapshot\utils\gradcam.py
+ba99bcf3c2ea5d935e51034e76e4b2a46f5e66c465054ecbda70d3162f6980c9        1285  original\source-snapshot\utils\guided_backprop.py
+b18d0bdeacd4db1e5968d99a260c2d36b91021d768e77ca29c3b5464e53edd80        2060  original\source-snapshot\utils\guided_gradcam.py
+9f8dad20f77b5c3e3f772759e7afd8ed4f42998a6c568003713caa5d5e6b37b7        2796  original\source-snapshot\utils\preprocess.py
+3ae384ff04238ca3d41131423fe6b344c5d22c9c1b419cb3811c97e54215143f       11121  restored-from-report\reference-only\app_broken.py
+a3d1fb85fa29fb7589a62a567509d4271bb9ba676afffae9c7a294eb503854f7       16752  restored-from-report\training\report_training_pipeline.py
+53b7eb2e50266b9e83d541e5471fb8fad04236f60f128e49a35b6c6ce1201038       34414  restored-from-report\webapp\app.py
+e5c56af0b80b41415ea502183a182d30484609c15843f99382da6250dd0bac68       30253  restored-from-report\webapp\templates\index.html
+f93f7e0e40c1bdf56393a42a704abc20b9a405adaa993479ae17e7579ac07cf9        2821  restored-from-report\webapp\utils\gradcam.py
+a441667d0b456cdf7fbd41db920112259791a10144159818f1649d1c72107bab        2184  restored-from-report\webapp\utils\guided_backprop.py
+73e04ad75e67cbeae55af6d7d23c70e76f5b4ff825af88d74556cba2bd0e7d1e        2133  restored-from-report\webapp\utils\guided_gradcam.py
+ab3961415e726c485b8b97c68155992a34101659026e688abf95678445849a93        1684  restored-from-report\webapp\utils\preprocess.py
+ef44b21352decd5e48b560f185e3a1acce0a276714f64c8956c2197da140c3a8       27081  restored-from-report\webapp\utils\roi.py
